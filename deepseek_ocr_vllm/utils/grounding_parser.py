@@ -9,9 +9,17 @@ DET_BLOCK = re.compile(
 
 def clean_grounding_text(text: str) -> str:
     """Remove grounding tags from text for display, keeping labels"""
+    
+    # cleaned = re.sub(
+    #     r"<\|ref\|>(.*?)<\|/ref\|>\s*<\|det\|>\s*\[.*?\]\s*<\|/det\|>",
+    #     r"\1",
+    #     text,
+    #     flags=re.DOTALL,
+    # )
+    # 开启grounding 后，这个正则会导致好多字段移除了
     cleaned = re.sub(
-        r"<\|ref\|>(.*?)<\|/ref\|>\s*<\|det\|>\s*\[.*?\]\s*<\|/det\|>",
-        r"\1",
+        r"<\|ref\|>.*?<\|/ref\|>\s*<\|det\|>\s*\[.*?\]\s*<\|/det\|>",
+        "",
         text,
         flags=re.DOTALL,
     )
@@ -43,7 +51,7 @@ def parse_detections(text: str, image_width: int, image_height: int) -> List[Dic
             elif isinstance(parsed, list):
                 box_coords = parsed
             else:
-                raise ValueError("Unsupported coords structure")
+                raise ValueError("Unsupported coords structure") 
 
             for box in box_coords:
                 if isinstance(box, (list, tuple)) and len(box) >= 4:
