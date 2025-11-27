@@ -71,7 +71,7 @@ def parse_multi_image_results(raw_result: str, images: list) -> tuple:
         return display_text, boxes, [{"w": orig_w, "h": orig_h}]
     
     # Multi-image case: use regex to split by page markers
-    page_pattern = re.compile(r'第(\d+)页:\s*')
+    page_pattern = re.compile(r'Page (\d+):\s*')
     page_matches = list(page_pattern.finditer(raw_result))
     
     all_boxes = []
@@ -98,5 +98,5 @@ def parse_multi_image_results(raw_result: str, images: list) -> tuple:
             all_display_texts.append(page_display_text)
             all_dims.append({"w": orig_w, "h": orig_h})
     
-    combined_display_text = "\n\n".join([f"第{i+1}页:\n{text}" for i, text in enumerate(all_display_texts)])
+    combined_display_text = "\n\n".join([f"Page {i+1}:\n{text}" for i, text in enumerate(all_display_texts)])
     return combined_display_text, all_boxes, all_dims

@@ -155,7 +155,7 @@ async def stream_generate(image=None, prompt=''):
         enforce_eager=False,
         trust_remote_code=True,  
         tensor_parallel_size=1,
-        gpu_memory_utilization=0.75,
+        gpu_memory_utilization=0.3,
     )
     engine = AsyncLLMEngine.from_engine_args(engine_args)
     

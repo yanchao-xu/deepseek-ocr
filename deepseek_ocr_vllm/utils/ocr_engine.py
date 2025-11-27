@@ -71,7 +71,7 @@ def process_images_batch_ocr(llm_engine: LLM, images: List[Image.Image], prompt:
             content = content.replace('<｜end▁of▁sentence｜>', '')
         
         if len(images) > 1:
-            results.append(f"第{i+1}页:\n{content}")
+            results.append(f"Page {i+1}:\n{content}")
         else:
             results.append(content)
     
