@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import Optional
 from enum import Enum
 
 class OCRMode(str, Enum):
@@ -25,10 +25,10 @@ def build_image_prompt(
     include_caption: bool,
 ) -> str:
     """Build the prompt based on mode"""
-    parts: List[str] = ["<image>"]
+    parts = "<image>\n"
     mode_requires_grounding = mode in {"find_ref", "layout_map", "pii_redact", "html"}
     if grounding or mode_requires_grounding:
-        parts.append("<|grounding|>")
+        parts += "<|grounding|>"
 
     instruction = ""
     if mode == "plain_ocr":
@@ -79,5 +79,5 @@ def build_image_prompt(
 
     if include_caption and mode not in {"describe"}:
         instruction = instruction + "\nThen add a one-paragraph description of the image."
-    parts.append(instruction)
-    return "\n".join(parts)
+    parts += instruction
+    return parts

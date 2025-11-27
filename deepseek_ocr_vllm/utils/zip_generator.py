@@ -88,7 +88,7 @@ def generate_markdown_content(raw_result: str, images: List[Image.Image]) -> str
         contents = content
     else:
         # Handle multi-page case
-        page_pattern = re.compile(r'第(\d+)页:\s*')
+        page_pattern = re.compile(r'Page (\d+):\s*')
         page_matches = list(page_pattern.finditer(raw_result))
         
         for i, match in enumerate(page_matches):
